@@ -227,6 +227,7 @@ mod tests {
             Type::EndeavourOS,
             Type::Fedora,
             Type::Gentoo,
+            Type::KDELinux,
             Type::Linux,
             Type::Macos,
             Type::Manjaro,

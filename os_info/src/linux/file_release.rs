@@ -132,6 +132,7 @@ static DISTRIBUTIONS: [ReleaseInfo; 6] = [
                     "instantos" => Some(Type::InstantOS),
                     //"ios_xr" => ios_xr
                     "kali" => Some(Type::Kali),
+                    "kde-linux" => Some(Type::KDELinux),
                     "neon" => Some(Type::KDEneon),
                     //"mageia" => Mageia
                     //"manjaro" => Manjaro
@@ -513,6 +514,17 @@ mod tests {
         assert_eq!(info.version, Version::Semantic(24, 4, 00));
         assert_eq!(info.edition, None);
         assert_eq!(info.codename, Some("noble".to_string()));
+    }
+
+    #[test]
+    fn kde_linux_release() {
+        let root = "src/linux/tests/KDELinux";
+
+        let info = retrieve(&DISTRIBUTIONS, root).unwrap();
+        assert_eq!(info.os_type(), Type::KDELinux);
+        assert_eq!(info.version, Version::Custom("2026-03-19".to_string()));
+        assert_eq!(info.edition, None);
+        assert_eq!(info.codename, None);
     }
 
     #[test]
